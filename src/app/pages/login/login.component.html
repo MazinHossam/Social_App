@@ -1,0 +1,114 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 p-6">
+  <form [formGroup]="Loginform" class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-lg">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Login</h2>
+      
+      <div class="mb-4">
+        <label for="email" class="block  text-sm font-medium text-gray-700">Email</label>
+        <input formControlName="email" type="email" id="email" placeholder="john.doe@company.com"
+          class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" required />
+
+    <!-- ALERT -->
+@if (Loginform.get('email')?.errors && Loginform.get('email')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (Loginform.get('email')?.getError('required')) {
+           <li>Your Email Is Required</li>
+     }
+    @if (Loginform.get('email')?.getError('email')) {
+            <li>please enter your email correctly </li>
+    }
+ 
+    </ul>
+  </div>
+</div>
+}
+
+
+      </div>
+  
+
+
+      <div  class="mb-4">
+        <label for="password" class="block  text-sm font-medium text-gray-700">Password</label>
+        <input formControlName="password" type="password" id="password" placeholder="•••••••••"
+          class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" required />
+    <p class="text-center text-gray-500 text-sm mt-4">
+      Don't have an account?
+      <a routerLink="/register" class="text-blue-600 hover:underline">sign up</a>
+    </p>
+    
+    <!-- ALERT -->
+@if (Loginform.get('password')?.errors && Loginform.get('password')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (Loginform.get('password')?.getError('required')) {
+           <li>Your password Is Required</li>
+     }
+    @if (Loginform.get('password')?.getError('pattern')) {
+            <li>  Password must be at least 8 characters and include uppercase, lowercase, number, and special character. </li>
+    }
+ 
+    </ul>
+  </div>
+</div>
+}
+
+
+      </div>
+
+
+
+ 
+
+
+
+
+
+<!-- الزرار العادي -->
+@if (!isLoading) {
+  <button 
+    (click)="submitform()" 
+    type="submit"
+    class="w-full cursor-pointer text-white bg-blue-600 hover:bg-blue-700 scale-95 hover:scale-100  focus:ring-4 focus:ring-blue-300 font-semibold rounded-lg text-sm px-5 py-3 text-center transition-all duration-200 relative overflow-hidden">
+Login
+  </button>
+}
+@if (isLoading) {
+  <button 
+    disabled
+    class="w-full disabled:bg-blue-300  text-white bg-blue-600 focus:ring-4 focus:ring-blue-300 font-semibold rounded-lg text-sm px-5 py-3 text-center duration-200 relative overflow-hidden ">
+    Loading...
+  </button>
+}
+ 
+<!-- massage area -->
+@if (sucssessmsg) {
+<p class="flex p-4 mb-4 text-sm text-blue-600 rounded-lg bg-blue-100 m-3 text-center items-center justify-center">{{sucssessmsg }}  </p> 
+
+}
+
+@if (errorMsg) {
+<p class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 text-center items-center justify-center">{{errorMsg }}  </p> 
+
+}
+
+    
+
+
+  </form>
+
+
+</div>
+

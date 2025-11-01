@@ -1,0 +1,140 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 p-6  ">
+<section class=" md:w-[40%] mx-auto  lg:grid-cols-4 xlg:grid-cols-5 ">
+    <div class=" bg-gray-100 rounded-4xl drop-shadow-xl/50 p-5 m-4 ">
+   <div class="">
+    <input data-modal-target="default-modal" data-modal-toggle="default-modal" placeholder="what's on your mind?" readonly type="text" id="default-input" class=" cursor-pointer rounded-4xl bg-gray-50 border border-gray-300 text-gray-900 text-sm  focus:ring-blue-500 focus:border-blue-500  w-full p-2.5 ">
+</div>
+    </div>
+
+
+
+
+<!-- Main modal -->
+<div id="default-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-2xl max-h-full">
+        <!-- Modal content -->
+        <div class="relative bg-white rounded-lg shadow-sm ">
+            <!-- Modal header -->
+            <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t  border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-900 ">
+                Add New Post
+                </h3>
+                <button type="button" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center " data-modal-hide="default-modal">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                    </svg>
+                    <span class="sr-only">Close modal</span>
+                </button>
+            </div>
+            <!-- Modal body -->
+            <div class="p-4 md:p-5 space-y-4">
+                
+<label for="message" class="block mb-2 text-sm font-medium text-gray-900">Your message</label>
+<textarea  id="message" rows="4" [(ngModel)]="savedtext" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 " placeholder="Write your thoughts here..."></textarea>
+
+<div class="flex items-center justify-center w-full">
+    <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50  hover:bg-gray-100 ">
+        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+            <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+            </svg>
+            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+        </div>
+        <input (change)="savedimglogic($event)" id="dropzone-file" type="file" class="hidden" />
+    </label>
+    
+</div> 
+
+        
+            </div>
+            <!-- Modal footer -->
+            <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
+                <button (click)="submitdata()" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Post</button>
+                <button data-modal-hide="default-modal" type="button" class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+   <div data-aos="fade-up-right"> 
+
+
+@for (post of allposts; track post._id) {
+   <div 
+  class="cardss 
+         backdrop-blur-xl 
+         bg-white/40 
+         border border-white/30 
+         rounded-2xl 
+         shadow-lg 
+         p-6 
+         m-4 
+         transition 
+         transform 
+         hover:scale-[1.02] 
+         hover:bg-white/30 
+         hover:shadow-2xl">
+
+
+    <div class="headOfcard flex justify-between items-center ">
+        <div class="flex gap-3">
+        <div class="img  ">
+            <img [src]="post.user.photo" alt="" class="w-14 rounded-full h-14 ">
+        </div>
+         <div class="Name">
+            <h2 class="text-gray-700">{{post.user.name}}</h2>
+            <p class="text-sm text-gray-500">{{post.createdAt | date:"medium"}} </p>
+        </div>
+        </div>
+     <div class="icon">
+        <i class="fa-solid fa-ellipsis"></i>
+    </div>
+    </div>
+<div class="cardBody my-3">
+    <div class="caption mb-2">
+        <p class=" ">{{post.body}}</p>
+
+    </div>
+    <div class="imgBody">
+        <img [src]="post.image" alt="">
+    </div>
+    <button #showComments class="mt-2 bg-blue-700 text-white center w-full p-2 rounded-4xl cursor-pointer ">Show Comments</button>
+@defer (on interaction(showComments)) {
+    <app-comments  [postId]="post._id"></app-comments>
+}
+</div>
+
+</div>
+
+}
+
+
+</div>
+
+<div class="flex justify-center items-center gap-2 my-6">
+  <button 
+    (click)="prevPage()" 
+       class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400 disabled:opacity-50">
+    << Prev
+  </button>
+   
+@if (currentPage==16) {
+     <button disabled
+       (click)="nextpage()"
+    class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400 disabled:opacity-50">
+    next>>
+  </button>
+}@else{
+     <button 
+       (click)="nextpage()"
+    class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400 disabled:opacity-50">
+    next>>
+  </button>
+}
+</div>
+
+</section>
+
+</div>

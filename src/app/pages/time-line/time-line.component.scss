@@ -1,0 +1,55 @@
+// 🌈 خلفية عامة ناعمة بحركة خفيفة
+.min-screen {
+  background: linear-gradient(-45deg, #a8c6e9, #a2c7f3, #eaf0f3, #ffffff);
+  background-size: 400% 400%;
+  animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+
+// 🪄 مدخلات البيانات Inputs
+input {
+  transition: all 0.3s ease;
+  border-radius: 10px !important;
+
+  &:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+[role="alert"] {
+  border-left: 4px solid #ef4444;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

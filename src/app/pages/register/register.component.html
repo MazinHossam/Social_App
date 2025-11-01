@@ -1,0 +1,226 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 p-6">
+  <form [formGroup]="register" class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-lg">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Create Your Account</h2>
+
+
+      <div class="mb-4">
+        <label for="first_name" class="block  text-sm font-medium text-gray-700"> Name</label>
+        <input formControlName="name" type="text" id="first_name" placeholder="John"class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" required />
+    <!-- ALERT -->
+@if (register.get('name')?.errors && register.get('name')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (register.get('name')?.getError('required')) {
+           <li>Your Name Is Required</li>
+     }
+    @if (register.get('name')?.getError('minlength')) {
+            <li>Your Name Must be minLength 3 character</li>
+    }
+    @if (register.get('name')?.getError('maxlength')) {
+                 <li>Your Name Must be maxLength 30 character</li>
+    }
+    </ul>
+  </div>
+</div>
+}
+
+      </div>
+      
+      
+      <div class="mb-4">
+        <label for="email" class="block  text-sm font-medium text-gray-700">Email</label>
+        <input formControlName="email" type="email" id="email" placeholder="john.doe@company.com"
+          class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" required />
+
+    <!-- ALERT -->
+@if (register.get('email')?.errors && register.get('email')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (register.get('email')?.getError('required')) {
+           <li>Your Email Is Required</li>
+     }
+    @if (register.get('email')?.getError('email')) {
+            <li>please enter your email correctly </li>
+    }
+ 
+    </ul>
+  </div>
+</div>
+}
+
+
+      </div>
+  
+
+
+      <div  class="mb-4">
+        <label for="password" class="block  text-sm font-medium text-gray-700">Password</label>
+        <input formControlName="password" type="password" id="password" placeholder="•••••••••"
+          class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" required />
+
+    <!-- ALERT -->
+@if (register.get('password')?.errors && register.get('password')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (register.get('password')?.getError('required')) {
+           <li>Your password Is Required</li>
+     }
+    @if (register.get('password')?.getError('pattern')) {
+            <li>  Password must be at least 8 characters and include uppercase, lowercase, number, and special character. </li>
+    }
+ 
+    </ul>
+  </div>
+</div>
+}
+
+
+      </div>
+
+
+
+      <div class="mb-4">
+        <label for="confirm_password" class="block  text-sm font-medium text-gray-700">Confirm Password</label>
+        <input formControlName="rePassword" type="password" id="confirm_password" placeholder="•••••••••"
+          class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" required />
+
+    <!-- ALERT -->
+@if (register.getError('mismatch') && register.get('rePassword')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (register.get('rePassword')?.getError('required')) {
+           <li>confirm your password Is Required</li>
+     }
+
+            <li>Password and confirm Password doesn't </li>
+
+ 
+    </ul>
+  </div>
+</div>
+}
+
+      </div>
+  
+
+<div class="mb-6">
+  <label for="dob" class="block mb-2 text-sm font-medium text-gray-700"> Date Of Birth</label>
+  <input formControlName="dateOfBirth"  type="date" id="dob" name="dob"
+    class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+    required />
+
+    <!-- ALERT -->
+@if (register.get('dateOfBirth')?.errors && register.get('dateOfBirth')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (register.get('dateOfBirth')?.getError('required')) {
+           <li>Your Birth day Is Required</li>
+     }
+
+ 
+    </ul>
+  </div>
+</div>
+}
+
+
+</div>
+
+<div class="flex justify-around mb-4">
+<div>
+    <input formControlName="gender" value="male" id="default-radio-1" type="radio"  name="gender" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 ">
+    <label  for="default-radio-1" class="ms-2 text-sm font-medium text-gray-900 ">Male</label>
+</div>
+<div>
+    <input formControlName="gender" value="female" checked id="default-radio-2" type="radio"  name="gender" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 ">
+    <label  for="default-radio-2" class="ms-2 text-sm font-medium text-gray-900 ">Female</label>
+</div>
+    <!-- ALERT -->
+
+</div>
+@if (register.get('gender')?.errors && register.get('gender')?.touched) {
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 " role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+      <ul class="mt-1.5 list-disc list-inside">
+     @if (register.get('gender')?.getError('required')) {
+           <li>your gender Is Required</li>
+     }
+ 
+    </ul>
+  </div>
+</div>
+}
+
+<!-- الزرار العادي -->
+@if (!isLoading) {
+  <button 
+    (click)="submitform()" 
+    type="submit"
+    class="w-full cursor-pointer text-white bg-blue-600 hover:bg-blue-700 scale-95 hover:scale-100  focus:ring-4 focus:ring-blue-300 font-semibold rounded-lg text-sm px-5 py-3 text-center transition-all duration-200 relative overflow-hidden">
+    Create Account
+  </button>
+}
+@if (isLoading) {
+  <button 
+    disabled
+    class="w-full disabled:bg-blue-300  text-white bg-blue-600 focus:ring-4 focus:ring-blue-300 font-semibold rounded-lg text-sm px-5 py-3 text-center duration-200 relative overflow-hidden ">
+    Loading...
+  </button>
+}
+ 
+<!-- massage area -->
+@if (sucssessmsg) {
+<p class="flex p-4 mb-4 text-sm text-blue-600 rounded-lg bg-blue-100 m-3 text-center items-center justify-center">{{sucssessmsg }}  </p> 
+
+}
+
+@if (errorMsg) {
+<p class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100 m-3 text-center items-center justify-center">{{errorMsg }}  </p> 
+
+}
+    <p class="text-center text-gray-500 text-sm mt-4">
+      Already have an account?
+      <a href="#" class="text-blue-600 hover:underline">Sign in</a>
+    </p>
+    
+
+
+  </form>
+
+
+</div>
